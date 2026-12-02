@@ -1,0 +1,6 @@
+# Copy this file to application-local.properties in the same folder.
+# That copy is gitignored. Environment variables with the same names also work.
+
+LINE_CHANNEL_ID=your-channel-id
+LINE_CHANNEL_SECRET=your-channel-secret
+LINE_REDIRECT_URI=http://localhost:3847/auth/line/callback

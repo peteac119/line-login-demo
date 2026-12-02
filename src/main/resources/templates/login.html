@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex">
+	<title>Sign in · LINE Login</title>
+	<link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+	<main class="card">
+		<p class="eyebrow">LINE Login sample</p>
+		<h1>Sign in with your LINE account</h1>
+		<p class="lead">After you approve access, this app shows the profile LINE returns: display name, photo, status message, and user ID. Nothing is stored in a database.</p>
+
+		<p class="banner" role="alert" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
+		<section class="setup" th:unless="${configured}">
+			<h2>Channel not connected</h2>
+			<p>Set <code>LINE_CHANNEL_ID</code> and <code>LINE_CHANNEL_SECRET</code>, then restart. Register this callback URL on the LINE Login channel:</p>
+			<p class="uri" th:text="${redirectUri}">http://localhost:3847/auth/line/callback</p>
+		</section>
+
+		<p class="continue" th:if="${signedIn}">This browser already has a session. <a th:href="@{/welcome}">Open the welcome page</a>.</p>
+
+		<a class="line-button" th:href="@{/auth/line}" th:if="${configured}">
+			<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.7 2 11.2c0 4 3.6 7.4 8.4 8l.5 3.1c.1.4.6.5.9.2l3.4-2.6c3.7-.7 6.8-3.8 6.8-8.7C22 6.7 17.5 3 12 3z"/></svg>
+			Log in with LINE
+		</a>
+		<button class="line-button" type="button" disabled th:unless="${configured}">
+			<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.7 2 11.2c0 4 3.6 7.4 8.4 8l.5 3.1c.1.4.6.5.9.2l3.4-2.6c3.7-.7 6.8-3.8 6.8-8.7C22 6.7 17.5 3 12 3z"/></svg>
+			Log in with LINE
+		</button>
+
+		<p class="hint">While the channel is in Developing, only its admin and testers can sign in.</p>
+	</main>
+</body>
+</html>

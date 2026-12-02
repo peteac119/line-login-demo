@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex">
+	<title>Welcome · LINE Login</title>
+	<link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+	<main class="card">
+		<p class="eyebrow">Signed in with LINE</p>
+		<div class="profile">
+			<img class="avatar" th:if="${profile.safePicture() != null}" th:src="${profile.safePicture()}" alt="">
+			<div class="avatar fallback" th:unless="${profile.safePicture() != null}" th:text="${profile.initial()}">L</div>
+			<div>
+				<h1 th:text="${profile.displayName}">Display name</h1>
+				<p class="status" th:if="${profile.hasStatusMessage()}" th:text="${profile.statusMessage}">Status</p>
+				<p class="status muted" th:unless="${profile.hasStatusMessage()}">No status message on this LINE profile.</p>
+			</div>
+		</div>
+
+		<dl class="facts">
+			<div>
+				<dt>User ID</dt>
+				<dd th:text="${profile.userId}">U123</dd>
+			</div>
+		</dl>
+
+		<p class="lead">This profile came from LINE during sign-in. It stays in this browser session until you log out.</p>
+
+		<form th:action="@{/logout}" method="post">
+			<button class="ghost" type="submit">Log out</button>
+		</form>
+	</main>
+</body>
+</html>
